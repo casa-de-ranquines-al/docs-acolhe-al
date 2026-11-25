@@ -1,0 +1,9 @@
+{
+  "label": "Administração",
+  "position": 6,
+  "link": {
+    "type": "generated-index",
+    "description": "Tarefas exclusivas do Administrador: usuários, instituições, tipos de questionário, importação e backups.",
+    "slug": "/category/administracao"
+  }
+}

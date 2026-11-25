@@ -1,0 +1,9 @@
+{
+  "label": "Ajuda",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "Perguntas frequentes, mensagens do sistema, glossário e quando procurar o suporte.",
+    "slug": "/category/ajuda"
+  }
+}

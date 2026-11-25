@@ -1,0 +1,9 @@
+{
+  "label": "Atendimentos e formulários",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "Como registrar atendimentos, preencher formulários, consultar registros e montar formulários.",
+    "slug": "/category/atendimentos-e-formularios"
+  }
+}

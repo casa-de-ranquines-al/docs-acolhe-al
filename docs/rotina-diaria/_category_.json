@@ -1,0 +1,9 @@
+{
+  "label": "Rotina diária",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "O acompanhamento do dia a dia da casa: painel, fluxo de acolhimento, frequência, saídas recorrentes e ausência crítica.",
+    "slug": "/category/rotina-diaria"
+  }
+}
