@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Acolhe.AL">
+  <!-- Logo do sistema: ícone MapPin (lucide) branco sobre o laranja secundário (oklch 0.74 0.16 51.336) -->
+  <rect width="32" height="32" rx="9" fill="#f8893f"/>
+  <g transform="translate(6 6) scale(0.8333)" fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+    <circle cx="12" cy="10" r="3"/>
+  </g>
+</svg>
