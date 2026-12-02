@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Docusaurus
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build website
+        run: npm run build
+      - name: Upload Build Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Segundo build, com outro baseUrl, publicado em https://gestao.casaderanquines.org/documentacao/
+  # (spec, seção 10.1). Fica pulado até a variável de repositório DOCS_VPS_ENABLED ser "true".
+  # Usa usuário e chave SSH próprios da documentação, nunca os do deploy do sistema.
+  deploy-vps:
+    name: Deploy to VPS (/documentacao)
+    needs: deploy
+    if: github.event_name == 'push' && vars.DOCS_VPS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build website for /documentacao/
+        run: npm run build
+        env:
+          SITE_URL: https://gestao.casaderanquines.org
+          BASE_URL: /documentacao/
+      - name: Copy build to the VPS
+        env:
+          SSH_HOST: ${{ secrets.DOCS_SSH_HOST }}
+          SSH_USER: ${{ secrets.DOCS_SSH_USER }}
+          SSH_PORT: ${{ secrets.DOCS_SSH_PORT || '22' }}
+          SSH_KEY: ${{ secrets.DOCS_SSH_PRIVATE_KEY }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/docs_deploy_key
+          rsync -az --delete \
+            -e "ssh -i $HOME/.ssh/docs_deploy_key -p $SSH_PORT -o StrictHostKeyChecking=accept-new" \
+            build/ "$SSH_USER@$SSH_HOST:/var/www/documentacao/"
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/docs_deploy_key
