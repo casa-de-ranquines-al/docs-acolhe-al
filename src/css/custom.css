@@ -1,0 +1,32 @@
+/**
+ * Cores do Acolhe.AL. A primária é a mesma do sistema (barra lateral):
+ * oklch(0.7 0.12 224.26) em resources/css/app.css = #2faed6.
+ * Variações geradas com a mesma lógica do gerador de paleta do Docusaurus
+ * (luminosidade -10%, -15%, -30% e +10%, +15%, +30%).
+ */
+:root {
+  --ifm-color-primary: #2faed6;
+  --ifm-color-primary-dark: #279ec4;
+  --ifm-color-primary-darker: #2596b9;
+  --ifm-color-primary-darkest: #1e7b99;
+  --ifm-color-primary-light: #45b6da;
+  --ifm-color-primary-lighter: #50bbdc;
+  --ifm-color-primary-lightest: #70c7e3;
+  /* o azul do sistema tem contraste baixo sobre o branco (2,6:1); links usam o tom mais escuro (4,8:1) */
+  --ifm-link-color: var(--ifm-color-primary-darkest);
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* No tema escuro o mesmo azul já tem bom contraste com o fundo (6,7:1). */
+[data-theme='dark'] {
+  --ifm-color-primary: #2faed6;
+  --ifm-color-primary-dark: #279ec4;
+  --ifm-color-primary-darker: #2596b9;
+  --ifm-color-primary-darkest: #1e7b99;
+  --ifm-color-primary-light: #45b6da;
+  --ifm-color-primary-lighter: #50bbdc;
+  --ifm-color-primary-lightest: #70c7e3;
+  --ifm-link-color: var(--ifm-color-primary-lighter);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
